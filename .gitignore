@@ -232,3 +232,12 @@ Thumbs.db
 
 # Python bytecode
 *.py[cod]
+=======
+.env
+config/odoo.conf
+backups/
+__pycache__/
+*.py[cod]
+.DS_Store
+.vscode/
+>>>>>>> abf3101 (Odoo 19 lab project)
