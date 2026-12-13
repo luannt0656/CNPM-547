@@ -221,3 +221,14 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+# Odoo lab - local secrets and files
+config/odoo.conf
+backups/
+
+# Editor and OS files
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Python bytecode
+*.py[cod]
