@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_lab_audit_record_user,lab.audit.record.user,model_lab_audit_record,group_lab_audit_user,1,1,1,0
+access_lab_audit_record_manager,lab.audit.record.manager,model_lab_audit_record,group_lab_audit_manager,1,1,1,1
