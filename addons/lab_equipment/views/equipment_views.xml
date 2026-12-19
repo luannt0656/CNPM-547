@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_lab_equipment_category_list" model="ir.ui.view">
+        <field name="name">lab.equipment.category.list</field>
+        <field name="model">lab.equipment.category</field>
+        <field name="arch" type="xml">
+            <list string="Equipment Categories">
+                <field name="name"/>
+                <field name="active" column_invisible="True"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_lab_equipment_category_form" model="ir.ui.view">
+        <field name="name">lab.equipment.category.form</field>
+        <field name="model">lab.equipment.category</field>
+        <field name="arch" type="xml">
+            <form string="Equipment Category">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="active"/>
+                    </group>
+                    <notebook>
+                        <page string="Equipment">
+                            <field name="equipment_ids" readonly="1">
+                                <list>
+                                    <field name="code"/>
+                                    <field name="name"/>
+                                    <field name="quantity"/>
+                                    <field name="state"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_lab_equipment_list" model="ir.ui.view">
+        <field name="name">lab.equipment.list</field>
+        <field name="model">lab.equipment</field>
+        <field name="arch" type="xml">
+            <list string="Lab Equipment" decoration-warning="state == 'maintenance'">
+                <field name="code"/>
+                <field name="name"/>
+                <field name="category_id"/>
+                <field name="purchase_date"/>
+                <field name="quantity"/>
+                <field name="unit_price" widget="monetary" options="{'currency_field': 'currency_id'}"/>
+                <field name="total_value" widget="monetary" options="{'currency_field': 'currency_id'}" sum="Total Value"/>
+                <field name="state" widget="badge"
+                       decoration-success="state == 'available'"
+                       decoration-info="state == 'in_use'"
+                       decoration-warning="state == 'maintenance'"/>
+                <field name="currency_id" column_invisible="True"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_lab_equipment_form" model="ir.ui.view">
+        <field name="name">lab.equipment.form</field>
+        <field name="model">lab.equipment</field>
+        <field name="arch" type="xml">
+            <form string="Lab Equipment">
+                <header>
+                    <button name="action_start_use" string="Start Use" type="object"
+                            class="btn-primary" invisible="state == 'in_use'"/>
+                    <button name="action_maintenance" string="Maintenance" type="object"
+                            invisible="state == 'maintenance'"/>
+                    <button name="action_available" string="Set Available" type="object"
+                            invisible="state == 'available'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="available,in_use,maintenance"/>
+                </header>
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="code"/>
+                            <field name="category_id"/>
+                            <field name="purchase_date"/>
+                        </group>
+                        <group>
+                            <field name="quantity"/>
+                            <field name="unit_price" widget="monetary" options="{'currency_field': 'currency_id'}"/>
+                            <field name="total_value" widget="monetary" options="{'currency_field': 'currency_id'}"/>
+                            <field name="currency_id" column_invisible="True"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Notes">
+                            <field name="note" placeholder="Additional equipment notes..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_lab_equipment_search" model="ir.ui.view">
+        <field name="name">lab.equipment.search</field>
+        <field name="model">lab.equipment</field>
+        <field name="arch" type="xml">
+            <search string="Search Equipment">
+                <field name="name"/>
+                <field name="code"/>
+                <field name="category_id"/>
+                <filter string="Available" name="filter_available" domain="[('state', '=', 'available')]"/>
+                <filter string="In Use" name="filter_in_use" domain="[('state', '=', 'in_use')]"/>
+                <filter string="Maintenance" name="filter_maintenance" domain="[('state', '=', 'maintenance')]"/>
+                <separator/>
+                <filter string="Archived" name="filter_archived" domain="[('active', '=', False)]"/>
+                <separator/>
+                <filter string="Category" name="group_by_category" context="{'group_by': 'category_id'}"/>
+                <filter string="Status" name="group_by_state" context="{'group_by': 'state'}"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_lab_equipment" model="ir.actions.act_window">
+        <field name="name">Equipment</field>
+        <field name="res_model">lab.equipment</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_lab_equipment_search"/>
+    </record>
+
+    <record id="action_lab_equipment_category" model="ir.actions.act_window">
+        <field name="name">Categories</field>
+        <field name="res_model">lab.equipment.category</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_lab_equipment_root" name="Lab Equipment" sequence="25"/>
+    <menuitem id="menu_lab_equipment_list" name="Equipment" parent="menu_lab_equipment_root"
+              action="action_lab_equipment" sequence="10"/>
+    <menuitem id="menu_lab_equipment_category" name="Categories" parent="menu_lab_equipment_root"
+              action="action_lab_equipment_category" sequence="20"/>
+</odoo>
