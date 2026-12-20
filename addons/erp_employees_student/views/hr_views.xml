@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Handover List & Form Views -->
+    <record id="view_hr_handover_list" model="ir.ui.view">
+        <field name="name">hr.handover.list</field>
+        <field name="model">hr.handover</field>
+        <field name="arch" type="xml">
+            <list string="Employee Handovers">
+                <field name="name"/>
+                <field name="employee_id"/>
+                <field name="receiver_id"/>
+                <field name="handover_date"/>
+                <field name="is_completed"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_hr_handover_form" model="ir.ui.view">
+        <field name="name">hr.handover.form</field>
+        <field name="model">hr.handover</field>
+        <field name="arch" type="xml">
+            <form string="Employee Handover">
+                <header>
+                    <button name="action_start" string="Start" type="object" class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_done" string="Confirm Done" type="object" class="btn-success" invisible="state != 'in_progress'"/>
+                    <button name="action_cancel" string="Cancel" type="object" invisible="state in ('done', 'cancelled')"/>
+                    <button name="action_reset_draft" string="Reset to Draft" type="object" invisible="state != 'cancelled'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,in_progress,done"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="employee_id"/>
+                            <field name="receiver_id"/>
+                        </group>
+                        <group>
+                            <field name="handover_date"/>
+                            <field name="is_completed"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="notes"/>
+                        <field name="pending_notes"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_hr_handover" model="ir.actions.act_window">
+        <field name="name">Employee Handovers</field>
+        <field name="res_model">hr.handover</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Employee Version List & Form Views -->
+    <record id="view_hr_employee_version_list" model="ir.ui.view">
+        <field name="name">hr.employee.version.list</field>
+        <field name="model">hr.employee.version</field>
+        <field name="arch" type="xml">
+            <list string="Employee Versions">
+                <field name="version_name"/>
+                <field name="employee_id"/>
+                <field name="effective_date"/>
+                <field name="end_date"/>
+                <field name="is_expiring_soon"/>
+                <field name="is_locked"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_hr_employee_version_form" model="ir.ui.view">
+        <field name="name">hr.employee.version.form</field>
+        <field name="model">hr.employee.version</field>
+        <field name="arch" type="xml">
+            <form string="Employee Version / Contract">
+                <header>
+                    <button name="action_confirm_signed" string="Confirm Signed &amp; Lock" type="object" class="btn-primary" invisible="is_locked"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="version_name"/>
+                            <field name="employee_id"/>
+                            <field name="parent_version_id"/>
+                            <field name="job_title"/>
+                            <field name="department_id"/>
+                        </group>
+                        <group>
+                            <field name="effective_date"/>
+                            <field name="end_date"/>
+                            <field name="is_expiring_soon"/>
+                            <field name="is_both_signed"/>
+                            <field name="is_locked" readonly="1"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="signed_document" filename="signed_filename"/>
+                        <field name="signed_filename" invisible="1"/>
+                        <field name="contract_terms"/>
+                        <field name="change_reason"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_hr_employee_version" model="ir.actions.act_window">
+        <field name="name">Contract Versions</field>
+        <field name="res_model">hr.employee.version</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Inherit hr.leave Form View -->
+    <record id="view_hr_leave_form_inherit_student" model="ir.ui.view">
+        <field name="name">hr.leave.form.inherit.student</field>
+        <field name="model">hr.leave</field>
+        <field name="inherit_id" ref="hr_holidays.hr_leave_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="inside">
+                <group string="CNPM-547 Extended Info">
+                    <field name="decision_reason"/>
+                    <field name="is_unavailable_planning" readonly="1"/>
+                    <field name="schedule_reconciled"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Menus -->
+    <menuitem id="menu_hr_student_root" name="HR Workflows" parent="hr.menu_hr_root" sequence="90"/>
+    <menuitem id="menu_hr_handover" name="Handovers" parent="menu_hr_student_root" action="action_hr_handover" sequence="10"/>
+    <menuitem id="menu_hr_employee_version" name="Contract Versions" parent="menu_hr_student_root" action="action_hr_employee_version" sequence="20"/>
+</odoo>

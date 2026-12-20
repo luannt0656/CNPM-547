@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_hr_handover_user,hr.handover.user,model_hr_handover,hr.group_hr_user,1,1,1,0
+access_hr_handover_manager,hr.handover.manager,model_hr_handover,hr.group_hr_manager,1,1,1,1
+access_hr_employee_version_user,hr.employee.version.user,model_hr_employee_version,hr.group_hr_user,1,1,1,0
+access_hr_employee_version_manager,hr.employee.version.manager,model_hr_employee_version,hr.group_hr_manager,1,1,1,1
