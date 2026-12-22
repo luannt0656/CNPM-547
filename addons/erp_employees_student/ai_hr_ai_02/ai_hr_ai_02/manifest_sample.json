@@ -1,0 +1,35 @@
+{
+  "feature": "HR-MF-07",
+  "ai_compliance_id": "HR-AI-02",
+  "module": "erp_employees_student",
+  "seed": 42,
+  "split_policy": {
+    "strategy": "grouped_by_employee_and_time",
+    "prevent_leakage": true,
+    "train_ratio": 0.7,
+    "val_ratio": 0.15,
+    "test_ratio": 0.15
+  },
+  "confidence_threshold": 0.55,
+  "max_recommendations": 5,
+  "schema": {
+    "employee_record": ["employee_id", "department_id", "tenure_months", "consent_ai_training", "opted_out"],
+    "skill_state": ["employee_id", "skill_id", "level", "as_of_date"],
+    "course_catalog": ["course_id", "course_code", "skill_group", "target_skills", "prereq_course_ids", "is_active"],
+    "label": ["employee_id", "course_id", "completed_within_horizon", "snapshot_at"]
+  },
+  "baselines": [
+    "content_skill_overlap",
+    "skill_group_popularity"
+  ],
+  "ablations": [
+    "without_prereq_filter",
+    "without_tenure_feature"
+  ],
+  "guardrails": {
+    "external_api_allowed": false,
+    "auto_modify_contract": false,
+    "auto_modify_schedule": false,
+    "abstain_on_low_confidence": true
+  }
+}
