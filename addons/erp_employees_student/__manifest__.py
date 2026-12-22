@@ -12,7 +12,12 @@
         'hr_skills',
     ],
 
-    'data': [],
+      'data': [
+        'security/ir.model.access.csv',
+        'security/ir_rule.xml',
+        'views/ai_proposal_views.xml',
+    ],
+
 
     'application': True,
     'installable': True,
