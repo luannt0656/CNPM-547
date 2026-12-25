@@ -1,4 +1,4 @@
-# CNPM-547 Project CNPM 514 - Odoo
+# Project CNPM 514 - Odoo
 
 ## Project Team
 | Full Name | Role |
