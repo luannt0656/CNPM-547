@@ -1,5 +1,13 @@
 # Project CNPM 514 - Odoo
 
+## Project Overview
+| Project Attribute | Value |
+|---|---|
+| Project Name | Employee Management System |
+| Target Platform | Odoo 19.0 |
+| Custom Add-on | `erp_employees_student` |
+| Dependencies | `base`, `hr`, `hr_holidays`, `hr_skills` (manifest baseline in `CUSTOMIZATION.md`) |
+
 ## Project Team
 | Full Name | Role |
 |---|---|
