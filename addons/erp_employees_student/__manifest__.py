@@ -10,9 +10,13 @@
         'hr',
         'hr_holidays',
         'hr_skills',
+        'mail',
     ],
 
-    'data': [],
+    'data': [
+        'security/ir.model.access.csv',
+        'views/hr_employee_transfer_views.xml',
+    ],
 
     'application': True,
     'installable': True,

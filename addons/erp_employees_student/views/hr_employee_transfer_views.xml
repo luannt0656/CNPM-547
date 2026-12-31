@@ -1,0 +1,131 @@
+<odoo>
+
+    <!-- Transfer Request List -->
+    <record id="view_hr_employee_transfer_list" model="ir.ui.view">
+        <field name="name">hr.employee.transfer.list</field>
+        <field name="model">hr.employee.transfer</field>
+        <field name="arch" type="xml">
+            <list string="Employee Transfer Requests">
+                <field name="name"/>
+                <field name="employee_id"/>
+                <field name="change_type"/>
+                <field name="effective_date"/>
+                <field name="state"/>
+                <field name="approved_by"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Transfer Request Form -->
+    <record id="view_hr_employee_transfer_form" model="ir.ui.view">
+        <field name="name">hr.employee.transfer.form</field>
+        <field name="model">hr.employee.transfer</field>
+        <field name="arch" type="xml">
+            <form string="Employee Transfer Request">
+
+                <header>
+                    <button name="action_submit"
+                            string="Submit"
+                            type="object"
+                            class="btn-primary"
+                            invisible="state != 'draft'"/>
+
+                    <button name="action_approve"
+                            string="Approve"
+                            type="object"
+                            class="btn-primary"
+                            invisible="state != 'submitted'"/>
+
+                    <button name="action_reject"
+                            string="Reject"
+                            type="object"
+                            invisible="state != 'submitted'"/>
+
+                    <button name="action_cancel"
+                            string="Cancel"
+                            type="object"
+                            invisible="state not in ['draft', 'submitted']"/>
+
+                    <field name="state"
+                           widget="statusbar"
+                           statusbar_visible="draft,submitted,approved,rejected"/>
+                </header>
+
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name"/>
+                        </h1>
+                    </div>
+
+                    <group>
+                        <group string="Employee Information">
+                            <field name="employee_id"
+                                   readonly="state != 'draft'"/>
+                            <field name="company_id"/>
+                            <field name="change_type"
+                                   readonly="state != 'draft'"/>
+                            <field name="effective_date"
+                                   readonly="state != 'draft'"/>
+                        </group>
+
+                        <group string="Approval Information">
+                            <field name="approved_by"/>
+                            <field name="approved_date"/>
+                        </group>
+                    </group>
+
+                    <group string="Current Assignment">
+                        <group>
+                            <field name="old_department_id"/>
+                            <field name="old_job_id"/>
+                            <field name="old_manager_id"/>
+                        </group>
+                    </group>
+
+                    <group string="Proposed Assignment">
+                        <group>
+                            <field name="new_department_id"
+                                   readonly="state != 'draft'"
+                                   invisible="change_type not in ['department', 'multiple']"/>
+                            <field name="new_job_id"
+                                   readonly="state != 'draft'"
+                                   invisible="change_type not in ['position', 'multiple']"/>
+                            <field name="new_manager_id"
+                                   readonly="state != 'draft'"
+                                   invisible="change_type not in ['manager', 'multiple']"/>
+                        </group>
+                    </group>
+
+                    <group>
+                        <field name="reason"
+                               readonly="state != 'draft'"/>
+                        <field name="attachment_ids"
+                               widget="many2many_binary"
+                               readonly="state != 'draft'"/>
+                        <field name="approval_comment"
+                               readonly="state not in ['submitted', 'approved', 'rejected']"/>
+                    </group>
+                </sheet>
+
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- Window Action -->
+    <record id="action_hr_employee_transfer" model="ir.actions.act_window">
+        <field name="name">Employee Transfer Requests</field>
+        <field name="res_model">hr.employee.transfer</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Menu -->
+    <menuitem id="menu_hr_employee_transfer"
+              name="Transfer Requests"
+              parent="hr.menu_hr_root"
+              action="action_hr_employee_transfer"
+              sequence="50"
+              groups="hr.group_hr_user"/>
+
+</odoo>
