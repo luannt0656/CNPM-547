@@ -1,0 +1,43 @@
+<odoo>
+    <record id="view_employee_form_inherit_hr_fr_01" model="ir.ui.view">
+        <field name="name">hr.employee.form.inherit.hr.fr.01</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form/sheet" position="before">
+                <header>
+                    <button name="action_submit_onboarding" string="Trình duyệt tiếp nhận" type="object" class="btn-primary" invisible="onboarding_review_state not in ('draft', 'pending_docs')" groups="hr.group_hr_user"/>
+                    <button name="action_approve_onboarding" string="Phê duyệt tiếp nhận" type="object" class="btn-primary" invisible="onboarding_review_state != 'submitted'" groups="hr.group_hr_manager"/>
+                    <button name="action_activate_onboarding" string="Kích hoạt &amp; Bàn giao tài khoản" type="object" class="btn-success" invisible="onboarding_review_state != 'approved' or lifecycle_state == 'active'" groups="hr.group_hr_manager"/>
+                    <field name="onboarding_review_state" widget="statusbar" statusbar_visible="draft,pending_docs,submitted,approved"/>
+                </header>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="Tiếp nhận nhân viên (Onboarding)" name="employee_onboarding_tab">
+                    <group>
+                        <group string="Vòng đời &amp; Mốc làm việc">
+                            <field name="lifecycle_state" readonly="1"/>
+                            <field name="employment_start_date"/>
+                            <field name="is_docs_complete" readonly="1"/>
+                        </group>
+                        <group string="Bàn giao cấp tài khoản">
+                            <field name="account_handover_state" readonly="1"/>
+                            <field name="user_id"/>
+                        </group>
+                    </group>
+                    <field name="onboarding_doc_ids">
+                        <list editable="bottom">
+                            <field name="name"/>
+                            <field name="doc_type"/>
+                            <field name="is_required"/>
+                            <field name="is_submitted"/>
+                            <field name="has_consent"/>
+                            <field name="attachment" filename="attachment_filename"/>
+                            <field name="attachment_filename" column_invisible="True"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>
